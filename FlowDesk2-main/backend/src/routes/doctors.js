@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../config/db.js';
 
+console.log("DOCTORS ROUTE VERSION 2");
 const r = Router();
 const SELECT = `
   SELECT d.id, d.full_name, d.qualifications, d.experience_years, d.fee, d.bio, d.photo_url,
