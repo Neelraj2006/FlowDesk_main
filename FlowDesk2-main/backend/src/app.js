@@ -15,7 +15,10 @@ import ai from './routes/ai.js';
 const app = express();
 app.set('trust proxy', 1);
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || false, credentials: true })); // same-origin on Vercel needs no CORS
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use(optionalAuth);
