@@ -1,0 +1,16 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply font-sans text-navy bg-white antialiased; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-flow-blue disabled:opacity-50; }
+.btn-primary { @apply btn text-white bg-gradient-to-r from-flow-cyan to-flow-blue hover:brightness-105; }
+.btn-ghost { @apply btn bg-white/70 backdrop-blur border border-navy/10 hover:bg-white; }
+.input { @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-2.5 outline-none focus:border-flow-blue focus:ring-2 focus:ring-flow-blue/20; }
+.glass { @apply bg-white/70 backdrop-blur-md border border-white/60 shadow-sm; }
+.sky { background:
+  radial-gradient(60% 40% at 15% 70%, #fff 0, #fff0 70%), radial-gradient(50% 35% at 80% 85%, #fff 0, #fff0 70%),
+  radial-gradient(35% 25% at 50% 95%, #fff 0, #fff0 70%), radial-gradient(30% 20% at 90% 30%, #ffffffb0 0, #fff0 70%),
+  linear-gradient(180deg, #8fd0ff 0%, #c9e8ff 55%, #fff 100%); }
+.cursor::after { content: ''; display: inline-block; width: 3px; height: 0.9em; margin-left: 2px; background: currentColor; vertical-align: -0.05em; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes floaty { 50% { transform: translateY(-8px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty, .cursor::after { animation: none; } }
