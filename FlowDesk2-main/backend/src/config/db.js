@@ -1,13 +1,6 @@
 import pg from 'pg';
 
-console.log(
-  "DATABASE_URL:",
-  process.env.DATABASE_URL?.includes("localhost")
-    ? "LOCALHOST"
-    : process.env.DATABASE_URL
-      ? "REMOTE_DATABASE"
-      : "UNDEFINED"
-);
+console.log("DATABASE_URL VALUE:", process.env.DATABASE_URL);
 
 export const pool = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
