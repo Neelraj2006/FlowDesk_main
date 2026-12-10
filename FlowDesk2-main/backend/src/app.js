@@ -11,6 +11,7 @@ import appointments from './routes/appointments.js';
 import clinicRoutes, { pub as clinicPublic } from './routes/clinic.js';
 import admin from './routes/admin.js';
 import ai from './routes/ai.js';
+import { pool } from './config/db.js';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -19,6 +20,17 @@ app.use(cors({
   origin: true,
   credentials: true
 }));
+
+app.get('/api/debug-tables', async (_req, res) => {
+  const { rows } = await pool.query(`
+    SELECT table_name
+    FROM information_schema.tables
+    WHERE table_schema='public'
+    ORDER BY table_name
+  `);
+  res.json(rows);
+});
+
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 app.use(optionalAuth);
